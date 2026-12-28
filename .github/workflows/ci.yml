@@ -65,9 +65,14 @@ jobs:
           registries: |
             https://bcr.bazel.build
           build-args: |
+            --define
+            @protobuf//bazel/toolchains:prefer_prebuilt_protoc=true
             --jobs=2
             //docs/...
-          test-args: //docs/...
+          test-args: |
+            --define
+            @protobuf//bazel/toolchains:prefer_prebuilt_protoc=true
+            //docs/...
       - name: Capture roma qualification evidence
         if: always()
         shell: bash
