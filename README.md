@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_github
 
 Bazel repository rules for fetching content from GitHub releases — the
@@ -14,17 +15,17 @@ See [docs/repositories.md](docs/repositories.md) for the full attribute referenc
 
 ## Install
 
-Add the registry to your `.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-In your `MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
-bazel_dep(name = "rules_github", version = "0.1.0")
+```starlark
+bazel_dep(name = "rules_github", version = "0.1.2")
 ```
 
 ## Quick start
